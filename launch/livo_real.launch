@@ -1,0 +1,14 @@
+<launch>
+    <rosparam command="load" file="/home/azureuser/catkin_ws/src/GS-LIVM/config/real_data.yaml" />
+    <rosparam command="load" file="/home/azureuser/catkin_ws/src/GS-LIVM/config/basic_common.yaml" />
+
+    <param name="debug_output" type="bool" value="0"/>
+    <param name="output_path" type="string" value="/home/azureuser/catkin_ws/src/GS-LIVM/output"/>
+    <node pkg="gslivm" type="livo_node" name="livo_node" output="screen" /> 
+
+    <arg name="bag_path" value="/data/gslivm_input.bag" />
+
+    <node pkg="rosbag" type="play" name="player" output="screen" args="-q -d 3 $(arg bag_path)"/>
+    
+    <param name="bag_path" value="$(arg bag_path)"/>
+</launch>

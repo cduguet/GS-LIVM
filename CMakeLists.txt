@@ -80,6 +80,8 @@ find_package(OpenCV REQUIRED)
 
 find_package(Sophus REQUIRED)
 find_package(tsl-robin-map REQUIRED)
+message(STATUS "OpenCV_LIBRARIES: ${OpenCV_LIBRARIES}")
+message(STATUS "catkin_LIBRARIES: ${catkin_LIBRARIES}")
 
 if(BUILD_GS)
   find_package(CUDAToolkit REQUIRED)
